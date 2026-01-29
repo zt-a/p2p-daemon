@@ -1,0 +1,61 @@
+[package]
+name = "p2p_daemon"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# libp2p core and protocols
+libp2p = { version = "0.54", features = [
+    "tcp",
+    "noise",
+    "yamux",
+    "gossipsub",
+    "kad",
+    "mdns",
+    "request-response",
+    "cbor",
+    "identify",
+    "ping",
+    # "relay",
+    # "dcutr",
+    "macros",
+    "tokio",
+] }
+
+# libp2p-relay = "0.18.0" 
+
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+futures = "0.3"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# API Server
+axum = { version = "0.7", features = ["ws"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+
+# WebSocket support
+futures-util = "0.3"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Configuration
+toml = "0.8"
+
+# Utilities
+bytes = "1.5"
+hex = "0.4"
+uuid = { version = "1.6", features = ["v4"] }
+base64 = "0.21"
+
+[dev-dependencies]
+tokio-test = "0.4"

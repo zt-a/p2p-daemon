@@ -1,0 +1,32 @@
+[network]
+# TCP порт для P2P сети (0 = случайный, здесь фиксирован 4001)
+listen_port = 4001
+
+# Bootstrap peers для подключения к публичной P2P сети
+bootstrap_peers = [
+    "/dnsaddr/bootstrap.libp2p.io/p2p/QmNnooDu7bfjPFoTZYxMNLWUQJyrVwtbZg5gBMjTezGAJN",
+    "/dnsaddr/bootstrap.libp2p.io/p2p/QmQCU2EcMqAqQPR2i9bChDtGNJchTbq5TbXJJ16u19uLTa",
+    "/dnsaddr/bootstrap.libp2p.io/p2p/QmbLHAnMoJPWSCR5Zhtx6BHJX9KiKNN6tpvbUcqanj75Nb",
+    "/dnsaddr/bootstrap.libp2p.io/p2p/QmcZf59bWwK5XFi76CZX8cbJ4BhTzzA3gU1ZjYZcYW3dwt"
+]
+
+# Включить mDNS для обнаружения локальных пиров
+enable_mdns = true
+
+# Включить relay для NAT traversal (тестово лучше false, иначе нужен стабильный bootstrap)
+enable_relay = true
+
+relay_peers = [
+    "/dnsaddr/relay.libp2p.io/p2p/QmSoLueR4xBeUbY9WZ9xGUUxunbKWcrNFTDAadQJmocnWm"
+]
+
+
+# Директория для хранения данных
+data_dir = "./p2p_data"
+
+[api]
+# Адрес API сервера
+listen_addr = "127.0.0.1"
+
+# Порт API сервера
+port = 5001
